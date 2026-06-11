@@ -1,0 +1,16 @@
+# Editor/OS junk
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Local notes / drafts
+*.bak
+*.tmp
+notes.md
+TODO.md
+
+# Editor configs (per-user)
+.vscode/
+.idea/

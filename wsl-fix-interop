@@ -1,0 +1,23 @@
+#!/bin/bash
+# wsl-fix-interop — re-register WSLInterop binfmt_misc entry if missing.
+# Idempotent: prints status and exits 0 whether or not action was needed.
+# Safe to run via sudo NOPASSWD; the only privileged action is writing
+# the fixed literal entry below to /proc/sys/fs/binfmt_misc/register.
+
+set -e
+
+ENTRY=':WSLInterop:M::MZ::/init:P'
+REG=/proc/sys/fs/binfmt_misc/register
+
+if [ -e /proc/sys/fs/binfmt_misc/WSLInterop ]; then
+    echo "wsl-fix-interop: WSLInterop already registered, nothing to do."
+    exit 0
+fi
+
+if [ ! -w "$REG" ]; then
+    echo "wsl-fix-interop: $REG not writable (not root?)" >&2
+    exit 1
+fi
+
+printf '%s\n' "$ENTRY" > "$REG"
+echo "wsl-fix-interop: WSLInterop re-registered."
